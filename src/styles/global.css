@@ -39,8 +39,9 @@ h3 { font-size: 1.1875rem; line-height: 1.35; font-weight: 700; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* A phone cannot install a Chrome extension: swap the install button for a way to reach a computer. */
-.for-touch { display: none; }
-@media (hover: none) and (pointer: coarse) { .for-pointer { display: none; } .btn.for-touch { display: inline-flex; } p.for-touch { display: block; } }
+/* !important: these must beat a component's own display (.btn is declared later in this file). */
+@media not all and (hover: none) and (pointer: coarse) { .for-touch { display: none !important; } }
+@media (hover: none) and (pointer: coarse) { .for-pointer { display: none !important; } }
 
 /* ---------- Header, product bar, footer ---------- */
 .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; font-size: 0.9375rem; }

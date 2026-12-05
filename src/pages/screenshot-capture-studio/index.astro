@@ -217,7 +217,8 @@ const mailLink = `mailto:?subject=${encodeURIComponent(p.name)}&body=${encodeURI
         <div class="plan featured">
           <h3>Premium</h3>
           <p class="price">{p.price.monthly} <small>a month</small></p>
-          <p class="price">{p.price.yearly} <small>a year, {p.price.saving} less than twelve months paid monthly</small></p>
+          <p class="price">{p.price.yearly} <small>a year</small></p>
+          <p class="small" style="margin-top: var(--space-2)">A year costs {p.price.saving} less than twelve months paid monthly.</p>
           <ul class="diamonds">
             <li><strong>Everything in Free</strong></li>
             {p.premiumCards.map((c) => <li><strong>{c.name}</strong></li>)}
@@ -275,7 +276,10 @@ const mailLink = `mailto:?subject=${encodeURIComponent(p.name)}&body=${encodeURI
           <div>
             <h2 class="title">Capture your first full page.</h2>
             <p style="margin-top: var(--space-3)">Free. Chrome on desktop. By vishap.</p>
-            <div class="actions"><a class="btn" href={p.store('closing')}>Add to Chrome</a></div>
+            <div class="actions">
+              <a class="btn for-pointer" href={p.store('closing')}>Add to Chrome</a>
+              <a class="btn for-touch" href={mailLink}>Email this page to yourself</a>
+            </div>
           </div>
         </div>
       </Rug>
